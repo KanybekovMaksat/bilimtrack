@@ -318,6 +318,9 @@
 
   footer { padding: 48px 0 56px; color: var(--subtle); font-size: 0.9375rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .footer-info { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; max-width: 760px; }
+  .footer-links a, .form-note a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .15s ease, text-decoration-color .15s ease; }
+  .footer-links a:hover, .form-note a:hover { color: var(--brand); text-decoration-color: currentColor; }
 
   /* ---------- reveal ---------- */
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -722,7 +725,8 @@
       </label>
       <div class="form-msg" id="formMsg" role="status"></div>
       <button class="btn btn-brand" type="submit">Записаться на демо</button>
-      <p class="form-note">Свяжемся в течение рабочего дня</p>
+      <!-- Уведомление до сбора данных (ст. 73 Цифрового кодекса КР); основание — заявка самого заявителя, без чекбокса согласия. -->
+      <p class="form-note">Свяжемся в течение рабочего дня. Нажимая «Записаться на демо», вы передаёте имя, название школы и контакт ОсОО «Баштап» для связи по вашей заявке. Подробнее — в <a href="https://bilimtrack.com/privacy-policy" target="_blank" rel="noopener noreferrer">Политике конфиденциальности</a>.</p>
     </form>
   </div>
 </section>
@@ -732,7 +736,20 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" style="width:36px;height:36px" />Bilimtrack</a>
-    <span>ОсОО «Баштап», Бишкек · <a href="https://instagram.com/bilimtrack" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:info@bashtup.com">info@bashtup.com</a></span>
+    <div class="footer-info">
+      <span>ОсОО «Баштап» · ИНН 02204202610480 · ОКПО 34884513 · Кыргызская Республика, г. Бишкек, Свердловский район, ул. Чокана Валиханова, д. 2/9, 32</span>
+      <span class="footer-links">
+        <a href="tel:+996600051151">+996 600 051 151</a> ·
+        <a href="mailto:support@bilimtrack.com">support@bilimtrack.com</a> ·
+        <a href="mailto:info@bashtup.com">info@bashtup.com</a> ·
+        <a href="https://instagram.com/bilimtrack" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </span>
+      <span class="footer-links">
+        <a href="https://bilimtrack.com/terms-of-service" target="_blank" rel="noopener noreferrer">Пользовательское соглашение</a> ·
+        <a href="https://bilimtrack.com/terms-of-service#plus" target="_blank" rel="noopener noreferrer">Условия подписки Bilimtrack+</a> ·
+        <a href="https://bilimtrack.com/privacy-policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+      </span>
+    </div>
   </div>
 </footer>
 
