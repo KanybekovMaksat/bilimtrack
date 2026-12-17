@@ -10,10 +10,15 @@ import { TrustedSection } from "./components/TrustedSection";
 import { FAQSection } from "./components/FAQSection";
 import { FinalCTASection } from "./components/FinalCTASection";
 import { Footer } from "./components/Footer";
-import { PrivacyPage } from "./components/PrivacyPage";
-import { TermsPage } from "./components/TermsPage";
-import { CookiesPage } from "./components/CookiesPage";
 import { useEffect, useState } from "react";
+
+/** Документы — единые тексты на bilimtrack.com; старые адреса лендинга ведут туда. */
+const LEGAL_REDIRECTS: Record<string, string> = {
+  "/terms": "https://bilimtrack.com/terms-of-service",
+  "/privacy": "https://bilimtrack.com/privacy-policy",
+  // Сведения о cookie — в разделе 1 Политики конфиденциальности.
+  "/cookies": "https://bilimtrack.com/privacy-policy",
+};
 
 function getPage() {
   return window.location.pathname;
@@ -28,10 +33,13 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Legal pages
-  if (page === "/privacy") return <PrivacyPage />;
-  if (page === "/terms") return <TermsPage />;
-  if (page === "/cookies") return <CookiesPage />;
+  const legalRedirect = LEGAL_REDIRECTS[page.replace(/\/+$/, "")];
+
+  useEffect(() => {
+    if (legalRedirect) window.location.replace(legalRedirect);
+  }, [legalRedirect]);
+
+  if (legalRedirect) return null;
 
   // Landing page
   return (

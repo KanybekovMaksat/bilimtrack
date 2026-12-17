@@ -212,8 +212,19 @@ export function FinalCTASection() {
                     <>Получить демо <ArrowRight className="w-4 h-4" /></>
                   )}
                 </button>
-                <p className="mt-3 text-center text-[12.5px] text-slate-400">
-                  Свяжемся в течение 2 часов в рабочее время
+                {/* Уведомление до сбора данных (ст. 73 Цифрового кодекса КР); основание — заявка самого
+                    заявителя (ст. 79 ч. 1 п. 1), поэтому без чекбокса согласия. */}
+                <p className="mt-3 text-center text-[12.5px] leading-relaxed text-slate-500">
+                  Свяжемся в течение 2 часов в рабочее время. Нажимая «Получить демо», вы передаёте имя, организацию
+                  и контакт ОсОО «Баштап» для связи по вашей заявке.{" "}
+                  <a
+                    href="https://bilimtrack.com/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-slate-700"
+                  >
+                    Политика конфиденциальности
+                  </a>
                 </p>
               </form>
             )}

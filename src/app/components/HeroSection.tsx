@@ -236,30 +236,6 @@ export function HeroSection() {
           Подключим, обучим, оцифруем. Вам не нужно ничего настраивать самим.
         </motion.p>
 
-        {/* <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-16"
-        >
-          <Button
-            size="lg"
-            className="w-full sm:w-auto h-14 px-8 text-lg font-bold bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 border-0 rounded-2xl"
-            asChild
-          >
-            <a href="tel:+996552077970">
-              <Phone className="mr-2 h-5 w-5" />
-              Позвонить нам
-            </a>
-          </Button>
-          <Button variant="secondary" size="lg" className="w-full sm:w-auto h-14 px-8 text-lg font-bold glass shadow-lg border-primary/10 rounded-2xl text-primary" asChild>
-            <a href="#pricing">
-              Посмотреть тарифы
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
-        </motion.div> */}
-
         {/* Stats Bar */}
         <motion.div
           initial={{ opacity: 0 }}

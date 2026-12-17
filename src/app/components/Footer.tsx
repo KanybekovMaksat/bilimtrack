@@ -1,6 +1,14 @@
 import { Separator } from "./ui/separator";
 import { Phone, Mail, MapPin } from "lucide-react";
 
+/** Единые тексты документов — на bilimtrack.com. */
+const TERMS_URL = "https://bilimtrack.com/terms-of-service";
+const OFFER_URL = "https://bilimtrack.com/terms-of-service#plus";
+const PRIVACY_URL = "https://bilimtrack.com/privacy-policy";
+
+const LEGAL_DETAILS =
+  "ОсОО «Баштап», ИНН 02204202610480, ОКПО 34884513, Кыргызская Республика, г. Бишкек, Свердловский район, ул. Чокана Валиханова, д. 2/9, 32";
+
 export function Footer() {
   return (
     <footer className="border-t bg-muted/50">
@@ -18,9 +26,13 @@ export function Footer() {
                 <Phone className="h-4 w-4" />
                 +996 600 051 151
               </a>
-              <a href="mailto:bilimtrack@bashtup.com" className="flex items-center gap-2 hover:text-foreground transition-colors">
+              <a href="mailto:support@bilimtrack.com" className="flex items-center gap-2 hover:text-foreground transition-colors">
                 <Mail className="h-4 w-4" />
-                bilimtrack@bashtup.com
+                support@bilimtrack.com
+              </a>
+              <a href="mailto:info@bashtup.com" className="flex items-center gap-2 hover:text-foreground transition-colors">
+                <Mail className="h-4 w-4" />
+                info@bashtup.com
               </a>
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
@@ -42,30 +54,31 @@ export function Footer() {
             <h4 className="font-medium mb-4">Информация</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><a href="#how-we-work" className="hover:text-foreground transition-colors">Как мы работаем</a></li>
-              <li><a href="tel:+996552077970" className="hover:text-foreground transition-colors">Связаться с нами</a></li>
+              <li><a href="tel:+996600051151" className="hover:text-foreground transition-colors">Связаться с нами</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-medium mb-4">Документы</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="/privacy" className="hover:text-foreground transition-colors">Политика конфиденциальности</a></li>
-              <li><a href="/terms" className="hover:text-foreground transition-colors">Условия использования</a></li>
-              <li><a href="/cookies" className="hover:text-foreground transition-colors">Cookie</a></li>
+              <li><a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Пользовательское соглашение</a></li>
+              <li><a href={OFFER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Условия подписки Bilimtrack+</a></li>
+              <li><a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Политика конфиденциальности</a></li>
             </ul>
           </div>
         </div>
 
         <Separator className="my-8" />
 
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground mb-4 md:mb-0">
-            © 2026 Bilimtrack. Все права защищены.
-          </p>
-          <div className="flex space-x-6 text-sm text-muted-foreground">
-            <a href="/privacy" className="hover:text-foreground transition-colors">Конфиденциальность</a>
-            <a href="/terms" className="hover:text-foreground transition-colors">Условия</a>
-            <a href="/cookies" className="hover:text-foreground transition-colors">Cookie</a>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-sm text-muted-foreground text-center md:text-left">
+            <p>© 2026 Bilimtrack. Все права защищены.</p>
+            <p className="mt-1 text-xs">{LEGAL_DETAILS}</p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <a href={TERMS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Соглашение</a>
+            <a href={OFFER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Условия Bilimtrack+</a>
+            <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Конфиденциальность</a>
           </div>
         </div>
       </div>
